@@ -1,0 +1,38 @@
+@startuml 05_secuencia_caso3
+' ============================================================
+' Diagrama de secuencia: construcción de la página de inicio
+' ============================================================
+title Secuencia - Construcción de la página de inicio (Caso 3)
+skinparam shadowing false
+
+actor "Principal\n(Cliente)" as Cliente
+participant "DirectorPaginaCuh" as Director
+participant "ConstructorPaginaHtml" as Constructor
+participant "PaginaWeb" as Pagina
+
+Cliente -> Constructor : new ConstructorPaginaHtml()
+Cliente -> Director : construirPaginaInicio(constructor, oferta)
+activate Director
+Director -> Constructor : reiniciar()
+Director -> Constructor : definirTitulo("Universidad CUH")
+Director -> Constructor : definirPaleta(paletaCuh())
+Director -> Constructor : agregarSeccion(bienvenida)
+loop por cada nivel académico con programas
+  Director -> Constructor : agregarBoton(nivel)
+  Director -> Constructor : agregarSeccion(oferta del nivel)
+end
+Director -> Constructor : agregarBoton("Chico y Chica CUH")
+Director -> Constructor : definirPiePagina(texto)
+Director --> Cliente
+deactivate Director
+
+Cliente -> Constructor : obtenerResultado()
+activate Constructor
+Constructor -> Constructor : generarHtml()
+Constructor -> Pagina : new PaginaWeb(titulo, HTML, html)
+Constructor -> Constructor : reiniciar()
+Constructor --> Cliente : PaginaWeb
+deactivate Constructor
+
+Cliente -> Pagina : guardarEn("salida/pagina_inicio_cuh.html")
+@enduml

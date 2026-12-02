@@ -1,0 +1,78 @@
+@startuml 03_caso2_programa_academico
+' ============================================================
+' Caso 2: Builder fluido - programas académicos de CUH
+' Paquete: cuh.builder.programa
+' ============================================================
+title Caso 2 - ProgramaAcademico (Builder fluido anidado)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+class ProgramaAcademico <<Producto inmutable>> {
+  -nombre : String
+  -nivel : NivelAcademico
+  -duracionSemestres : int
+  -creditos : int
+  -materiasClave : List<String>
+  -modalidad : Modalidad
+  -campus : String
+  -becaDisponible : boolean
+  -descripcion : String
+  -ProgramaAcademico(c : Constructor)
+  +{static} constructor() : Constructor
+  +getNombre() : String
+  +getNivel() : NivelAcademico
+  +getMateriasClave() : List<String>
+  +resumen() : String
+}
+
+class "ProgramaAcademico.Constructor" as Constructor <<Builder fluido>> {
+  -nombre : String
+  -nivel : NivelAcademico
+  -duracionSemestres : int
+  -creditos : int
+  -materiasClave : List<String>
+  -modalidad : Modalidad = PRESENCIAL
+  -campus : String = "Campus Central"
+  -becaDisponible : boolean = false
+  -descripcion : String = ""
+  +nombre(String) : Constructor
+  +nivel(NivelAcademico) : Constructor
+  +duracionSemestres(int) : Constructor
+  +creditos(int) : Constructor
+  +agregarMateriaClave(String) : Constructor
+  +modalidad(Modalidad) : Constructor
+  +campus(String) : Constructor
+  +becaDisponible(boolean) : Constructor
+  +descripcion(String) : Constructor
+  +construir() : ProgramaAcademico
+  -validar() : List<String>
+}
+
+enum NivelAcademico {
+  LICENCIATURA
+  INGENIERIA
+  MAESTRIA
+  DOCTORADO
+  +getEtiqueta() : String
+  +getEtiquetaPlural() : String
+}
+
+enum Modalidad {
+  PRESENCIAL
+  EN_LINEA
+  MIXTA
+  +getEtiqueta() : String
+}
+
+class ProgramaInvalidoException {
+  -errores : List<String>
+  +getErrores() : List<String>
+}
+
+ProgramaAcademico +-- Constructor : clase anidada
+Constructor ..> ProgramaAcademico : crea
+Constructor ..> ProgramaInvalidoException : lanza si hay errores
+ProgramaAcademico --> NivelAcademico
+ProgramaAcademico --> Modalidad
+RuntimeException <|-- ProgramaInvalidoException
+@enduml

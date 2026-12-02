@@ -1,0 +1,56 @@
+@startuml 01_patron_builder_general
+' ============================================================
+' Diagrama de clases: estructura general del patrón Builder
+' (versión GoF con Director). Los nombres son genéricos.
+' ============================================================
+title Patrón Builder - Estructura general
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+class Cliente
+
+class Director {
+  +construir(constructor : ConstructorAbstracto)
+}
+
+interface ConstructorAbstracto {
+  +reiniciar()
+  +construirParteA()
+  +construirParteB()
+  +construirParteC()
+  +obtenerResultado() : Producto
+}
+
+class ConstructorConcretoX {
+  -producto : Producto
+  +reiniciar()
+  +construirParteA()
+  +construirParteB()
+  +construirParteC()
+  +obtenerResultado() : Producto
+}
+
+class ConstructorConcretoY {
+  -producto : Producto
+  +reiniciar()
+  +construirParteA()
+  +construirParteB()
+  +construirParteC()
+  +obtenerResultado() : Producto
+}
+
+class Producto {
+  -parteA
+  -parteB
+  -parteC
+}
+
+Cliente --> Director : 1. crea y configura
+Cliente --> ConstructorConcretoX : 2. elige el constructor
+Cliente ..> Producto : 4. recibe el resultado
+Director o--> ConstructorAbstracto : 3. dirige los pasos
+ConstructorConcretoX ..|> ConstructorAbstracto
+ConstructorConcretoY ..|> ConstructorAbstracto
+ConstructorConcretoX ..> Producto : crea
+ConstructorConcretoY ..> Producto : crea
+@enduml

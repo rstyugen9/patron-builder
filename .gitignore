@@ -1,0 +1,11 @@
+# Archivos generados al compilar y ejecutar
+compilado/
+salida/
+*.class
+
+# Archivos de editores y sistema operativo
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

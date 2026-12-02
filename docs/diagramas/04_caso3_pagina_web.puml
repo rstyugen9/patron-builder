@@ -1,0 +1,86 @@
+@startuml 04_caso3_pagina_web
+' ============================================================
+' Caso 3: Builder GoF - páginas de la universidad CUH
+' Paquete: cuh.builder.pagina
+' ============================================================
+title Caso 3 - PaginaWeb CUH (Builder GoF con dos representaciones)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+class DirectorPaginaCuh <<Director>> {
+  +{static} TOTAL_CANDIDATOS : int = 15
+  +construirPaginaInicio(constructor : ConstructorPagina, oferta : List<ProgramaAcademico>)
+  +construirPaginaChicoChicaCuh(constructor : ConstructorPagina)
+}
+
+interface ConstructorPagina <<Builder>> {
+  +reiniciar()
+  +definirTitulo(String)
+  +definirPaleta(PaletaColores)
+  +agregarBoton(BotonPagina)
+  +agregarSeccion(SeccionPagina)
+  +definirPiePagina(String)
+  +obtenerResultado() : PaginaWeb
+}
+
+class ConstructorPaginaHtml <<ConcreteBuilder>> {
+  -titulo : String
+  -paleta : PaletaColores
+  -botones : List<BotonPagina>
+  -secciones : List<SeccionPagina>
+  -piePagina : String
+  -generarHtml() : String
+  -generarCss() : String
+  -{static} escapar(String) : String
+}
+
+class ConstructorPaginaTexto <<ConcreteBuilder>> {
+  -titulo : String
+  -botones : List<BotonPagina>
+  -secciones : List<SeccionPagina>
+  -piePagina : String
+}
+
+class PaginaWeb <<Producto>> {
+  -titulo : String
+  -formato : FormatoPagina
+  -contenido : String
+  +getTitulo() : String
+  +getFormato() : FormatoPagina
+  +getContenido() : String
+  +guardarEn(archivo : Path)
+}
+
+enum FormatoPagina {
+  HTML
+  TEXTO
+  +getExtension() : String
+}
+
+class PaletaColores <<record>> {
+  fondo, texto, primario,
+  secundario, acento, superficie
+  +{static} paletaCuh() : PaletaColores
+}
+
+class BotonPagina <<record>> {
+  texto, destino, destacado
+}
+
+class SeccionPagina <<record>> {
+  id, titulo, elementos
+}
+
+class ProgramaAcademico <<Caso 2>>
+
+DirectorPaginaCuh o--> ConstructorPagina
+DirectorPaginaCuh ..> ProgramaAcademico : lee la oferta
+ConstructorPaginaHtml ..|> ConstructorPagina
+ConstructorPaginaTexto ..|> ConstructorPagina
+ConstructorPaginaHtml ..> PaginaWeb : crea
+ConstructorPaginaTexto ..> PaginaWeb : crea
+PaginaWeb --> FormatoPagina
+ConstructorPagina ..> PaletaColores
+ConstructorPagina ..> BotonPagina
+ConstructorPagina ..> SeccionPagina
+@enduml

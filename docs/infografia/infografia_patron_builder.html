@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infografía · Patrón Builder</title>
+<!--
+  Infografía del patrón de diseño Builder (Constructor).
+  Archivo autocontenido: no usa librerías ni imágenes externas.
+  Se puede abrir en cualquier navegador o exportar a imagen/PDF.
+-->
+<style>
+  :root {
+    --fondo: #0F1117;
+    --tarjeta: #181B24;
+    --borde: #2A2F3C;
+    --texto: #E6E8EE;
+    --tenue: #9AA3B5;
+    --cian: #22D3EE;
+    --ambar: #F59E0B;
+    --rosa: #FB7185;
+    --verde: #34D399;
+    --violeta: #A78BFA;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--fondo); color: var(--texto);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; line-height: 1.5;
+  }
+  .lienzo { max-width: 1200px; margin: 0 auto; padding: 40px 36px 28px; }
+
+  /* ---------- Encabezado ---------- */
+  .encabezado { text-align: center; padding-bottom: 28px; border-bottom: 1px solid var(--borde); }
+  .etiqueta {
+    display: inline-block; font-size: 13px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--cian); border: 1px solid var(--cian); border-radius: 999px; padding: 4px 14px;
+  }
+  h1 { font-size: 56px; margin: 14px 0 4px; letter-spacing: -.02em; }
+  h1 span { color: var(--ambar); }
+  .subtitulo { color: var(--tenue); font-size: 18px; margin: 0; }
+
+  /* ---------- Bloques generales ---------- */
+  h2 { font-size: 22px; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+  h2 .num {
+    display: inline-flex; width: 30px; height: 30px; border-radius: 50%;
+    align-items: center; justify-content: center; font-size: 15px; color: var(--fondo); background: var(--cian);
+  }
+  section { margin-top: 30px; }
+  .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 20px 22px; }
+  .rejilla2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .rejilla3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .rejilla5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  p { margin: 0 0 8px; }
+  .tenue { color: var(--tenue); }
+  code, pre { font-family: "Cascadia Code", Consolas, "Courier New", monospace; }
+  code { background: #232838; padding: 1px 6px; border-radius: 5px; font-size: 13px; color: var(--ambar); }
+
+  /* ---------- Definición ---------- */
+  .definicion { border-left: 6px solid var(--ambar); font-size: 20px; }
+  .definicion strong { color: var(--ambar); }
+  .analogia { border-left: 6px solid var(--verde); }
+  .analogia h3 { margin: 0 0 6px; color: var(--verde); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+
+  /* ---------- Problema ---------- */
+  .problema h3 { margin: 0 0 4px; font-size: 16px; color: var(--rosa); }
+  .problema { border-top: 4px solid var(--rosa); }
+
+  /* ---------- Participantes ---------- */
+  .participante { border-top: 4px solid var(--color); text-align: center; padding: 18px 12px; }
+  .participante svg { width: 46px; height: 46px; stroke: var(--color); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .participante h3 { margin: 8px 0 4px; font-size: 16px; color: var(--color); }
+  .participante p { font-size: 13px; color: var(--tenue); margin: 0; }
+  .participante .ej { margin-top: 8px; font-size: 12px; color: var(--texto); }
+
+  /* ---------- Flujo ---------- */
+  .flujo svg { width: 100%; height: auto; display: block; }
+  .flujo text { font-family: "Segoe UI", system-ui, Arial, sans-serif; fill: var(--texto); }
+
+  /* ---------- Variantes, pros y contras ---------- */
+  .variante { border-top: 4px solid var(--color); }
+  .variante h3 { margin: 0 0 6px; color: var(--color); font-size: 17px; }
+  .variante ul, .lista ul { margin: 6px 0 0; padding-left: 18px; }
+  .variante li, .lista li { margin-bottom: 4px; font-size: 14px; }
+  .si { border-top: 4px solid var(--verde); }
+  .no { border-top: 4px solid var(--rosa); }
+  .si h3 { color: var(--verde); margin: 0 0 6px; }
+  .no h3 { color: var(--rosa); margin: 0 0 6px; }
+  .lista ul { list-style: none; padding-left: 0; }
+  .si li::before { content: "✔ "; color: var(--verde); font-weight: bold; }
+  .no li::before { content: "✘ "; color: var(--rosa); font-weight: bold; }
+
+  /* ---------- Código ---------- */
+  pre {
+    margin: 0; background: #0B0D12; border: 1px solid var(--borde); border-radius: 10px;
+    padding: 16px 18px; font-size: 13px; line-height: 1.6; overflow-x: auto; color: #D7DBE6;
+  }
+  .k { color: var(--violeta); } .m { color: var(--cian); } .t { color: var(--verde); } .c { color: var(--tenue); font-style: italic; }
+
+  /* ---------- Pie ---------- */
+  .pie { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--borde); text-align: center; color: var(--tenue); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="lienzo">
+
+  <!-- ===================== ENCABEZADO ===================== -->
+  <header class="encabezado">
+    <span class="etiqueta">Patrón de diseño creacional · GoF</span>
+    <h1>Patrón <span>Builder</span></h1>
+    <p class="subtitulo">Constructor: armar objetos complejos paso a paso</p>
+  </header>
+
+  <!-- ===================== 1. DEFINICIÓN ===================== -->
+  <section>
+    <h2><span class="num">1</span> Definición conceptual</h2>
+    <div class="rejilla2">
+      <div class="tarjeta definicion">
+        <p><strong>Builder</strong> separa la <strong>construcción</strong> de un objeto complejo de su <strong>representación</strong>.</p>
+        <p class="tenue" style="font-size:16px">Gracias a esa separación, un mismo proceso de construcción paso a paso puede dar como resultado objetos distintos.</p>
+      </div>
+      <div class="tarjeta analogia">
+        <h3>Analogía</h3>
+        <p>Armar una computadora: el <em>ingeniero</em> sigue siempre la misma lista de pasos (procesador, memoria, disco…), pero según el <em>catálogo de piezas</em> que use obtiene una máquina gamer o una de oficina.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 2. PROBLEMA ===================== -->
+  <section>
+    <h2><span class="num" style="background:var(--rosa)">2</span> ¿Qué problema resuelve?</h2>
+    <div class="rejilla3">
+      <div class="tarjeta problema">
+        <h3>Constructor telescópico</h3>
+        <p class="tenue">Un constructor con muchos parámetros, como <code>new Programa("X", 9, 320, null, null, false, "")</code>, es ilegible y fácil de equivocar.</p>
+      </div>
+      <div class="tarjeta problema">
+        <h3>Objetos a medio construir</h3>
+        <p class="tenue">Con constructor vacío y muchos <em>setters</em>, el objeto puede quedar en un estado inválido sin que nadie lo note.</p>
+      </div>
+      <div class="tarjeta problema">
+        <h3>Muchas variantes</h3>
+        <p class="tenue">Una misma clase se arma de formas distintas (HTML, texto, gamer, oficina) y la lógica de armado se duplica.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. PARTICIPANTES ===================== -->
+  <section>
+    <h2><span class="num" style="background:var(--violeta)">3</span> Participantes</h2>
+    <div class="rejilla5">
+
+      <div class="tarjeta participante" style="--color:var(--cian)">
+        <svg viewBox="0 0 48 48"><path d="M24 5 41 14v20L24 43 7 34V14z"/><path d="M7 14l17 9 17-9M24 23v20"/></svg>
+        <h3>Producto</h3>
+        <p>El objeto complejo que se quiere obtener.</p>
+        <p class="ej"><code>Computadora</code><br><code>PaginaWeb</code></p>
+      </div>
+
+      <div class="tarjeta participante" style="--color:var(--ambar)">
+        <svg viewBox="0 0 48 48"><rect x="8" y="5" width="32" height="38" rx="3"/><path d="M15 15h18M15 22h18M15 29h11"/></svg>
+        <h3>Constructor abstracto</h3>
+        <p>Interfaz con los pasos de construcción.</p>
+        <p class="ej"><code>ConstructorComputadora</code><br><code>ConstructorPagina</code></p>
+      </div>
+
+      <div class="tarjeta participante" style="--color:var(--verde)">
+        <svg viewBox="0 0 48 48"><path d="M30 6a10 10 0 0 0-8 14L6 36l6 6 16-16a10 10 0 0 0 14-8l-7 5-5-5 5-7z"/></svg>
+        <h3>Constructor concreto</h3>
+        <p>Implementa los pasos y guarda el producto en obra.</p>
+        <p class="ej"><code>…Gamer</code> · <code>…Oficina</code><br><code>…Html</code> · <code>…Texto</code></p>
+      </div>
+
+      <div class="tarjeta participante" style="--color:var(--rosa)">
+        <svg viewBox="0 0 48 48"><path d="M10 4h28v40H10z"/><path d="M18 4v6h12V4"/><path d="M16 20l3 3 6-6M16 32l3 3 6-6M29 21h4M29 33h4"/></svg>
+        <h3>Director</h3>
+        <p>Conoce el orden de los pasos (la “receta”).</p>
+        <p class="ej"><code>IngenieroEnsamblador</code><br><code>DirectorPaginaCuh</code></p>
+      </div>
+
+      <div class="tarjeta participante" style="--color:var(--violeta)">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="8"/><path d="M8 43c0-9 7-15 16-15s16 6 16 15"/></svg>
+        <h3>Cliente</h3>
+        <p>Elige el constructor, lo pasa al Director y recibe el resultado.</p>
+        <p class="ej"><code>Principal</code></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 4. FLUJO ===================== -->
+  <section>
+    <h2><span class="num" style="background:var(--verde)">4</span> Flujo de colaboración</h2>
+    <div class="tarjeta flujo">
+      <svg viewBox="0 0 1100 170" role="img" aria-label="Flujo: Cliente, Director, Constructor, Producto">
+        <defs>
+          <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <path d="M0 0 10 5 0 10z" fill="#9AA3B5"/>
+          </marker>
+        </defs>
+        <!-- Cajas -->
+        <rect x="10"  y="40" width="200" height="70" rx="12" fill="#232838" stroke="#A78BFA" stroke-width="2"/>
+        <rect x="300" y="40" width="200" height="70" rx="12" fill="#232838" stroke="#FB7185" stroke-width="2"/>
+        <rect x="590" y="40" width="220" height="70" rx="12" fill="#232838" stroke="#34D399" stroke-width="2"/>
+        <rect x="890" y="40" width="200" height="70" rx="12" fill="#232838" stroke="#22D3EE" stroke-width="2"/>
+        <text x="110" y="82" text-anchor="middle" font-size="19" font-weight="700">Cliente</text>
+        <text x="400" y="82" text-anchor="middle" font-size="19" font-weight="700">Director</text>
+        <text x="700" y="82" text-anchor="middle" font-size="19" font-weight="700">Constructor concreto</text>
+        <text x="990" y="82" text-anchor="middle" font-size="19" font-weight="700">Producto</text>
+        <!-- Flechas -->
+        <line x1="212" y1="75" x2="296" y2="75" stroke="#9AA3B5" stroke-width="2" marker-end="url(#flecha)"/>
+        <line x1="502" y1="75" x2="586" y2="75" stroke="#9AA3B5" stroke-width="2" marker-end="url(#flecha)"/>
+        <line x1="812" y1="75" x2="886" y2="75" stroke="#9AA3B5" stroke-width="2" marker-end="url(#flecha)"/>
+        <!-- Etiquetas -->
+        <text x="254" y="64" text-anchor="middle" font-size="13" style="fill:#9AA3B5">① elige</text>
+        <text x="544" y="64" text-anchor="middle" font-size="13" style="fill:#9AA3B5">② dirige</text>
+        <text x="849" y="64" text-anchor="middle" font-size="13" style="fill:#9AA3B5">③ crea</text>
+        <!-- Retorno del resultado -->
+        <path d="M990 112 V150 H110 V112" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#flecha)"/>
+        <text x="550" y="145" text-anchor="middle" font-size="13" style="fill:#F59E0B">④ el Cliente pide obtenerResultado() al constructor y recibe el producto</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===================== 5. VARIANTES ===================== -->
+  <section>
+    <h2><span class="num" style="background:var(--ambar)">5</span> Dos variantes en este proyecto</h2>
+    <div class="rejilla2">
+      <div class="tarjeta variante" style="--color:var(--rosa)">
+        <h3>Clásica (GoF) con Director</h3>
+        <ul>
+          <li>Interfaz de constructor + constructores concretos + Director.</li>
+          <li>Ideal cuando hay <strong>varias representaciones</strong> del mismo proceso.</li>
+          <li>Casos 1 (computadoras) y 3 (páginas de CUH).</li>
+        </ul>
+      </div>
+      <div class="tarjeta variante" style="--color:var(--cian)">
+        <h3>Fluida (estilo Effective Java)</h3>
+        <ul>
+          <li>Constructor como clase anidada; métodos que devuelven <code>this</code>.</li>
+          <li>Ideal para <strong>parámetros opcionales</strong> y validación al final.</li>
+          <li>Caso 2 (programas académicos de CUH).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 6. CUÁNDO USARLO ===================== -->
+  <section>
+    <h2><span class="num" style="background:var(--verde)">6</span> Ventajas y cuándo usarlo</h2>
+    <div class="rejilla2">
+      <div class="tarjeta lista si">
+        <h3>Úsalo cuando…</h3>
+        <ul>
+          <li>El objeto tiene muchos parámetros, varios opcionales.</li>
+          <li>Necesitas validar antes de entregar el objeto.</li>
+          <li>El mismo proceso debe producir representaciones distintas.</li>
+          <li>Quieres productos inmutables y código legible.</li>
+        </ul>
+      </div>
+      <div class="tarjeta lista no">
+        <h3>Ten cuidado con…</h3>
+        <ul>
+          <li>Más clases y más código que un constructor simple.</li>
+          <li>Es excesivo para objetos con 2 o 3 campos.</li>
+          <li>El constructor debe reiniciarse para ser reutilizable.</li>
+          <li>Un Director mal diseñado acopla la receta al producto.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 7. CÓDIGO ===================== -->
+  <section>
+    <h2><span class="num" style="background:var(--cian)">7</span> Ejemplo del proyecto (Caso 2)</h2>
+    <pre><span class="t">ProgramaAcademico</span> programa = <span class="t">ProgramaAcademico</span>.<span class="m">constructor</span>()
+        .<span class="m">nombre</span>(<span class="t">"Ingeniería en Sistemas Computacionales"</span>)
+        .<span class="m">nivel</span>(<span class="t">NivelAcademico</span>.INGENIERIA)
+        .<span class="m">duracionSemestres</span>(9)
+        .<span class="m">creditos</span>(320)
+        .<span class="m">agregarMateriaClave</span>(<span class="t">"Sistemas Operativos"</span>)
+        .<span class="m">becaDisponible</span>(true)          <span class="c">// opcional</span>
+        .<span class="m">construir</span>();                   <span class="c">// valida y entrega el objeto inmutable</span></pre>
+  </section>
+
+  <footer class="pie">
+    Proyecto <strong>patron-builder-cuh</strong> · Java 17+ · Casos: Computadora · ProgramaAcademico · PaginaWeb CUH
+  </footer>
+</div>
+</body>
+</html>

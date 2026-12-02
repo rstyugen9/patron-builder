@@ -1,0 +1,31 @@
+@startuml 06_secuencia_caso2
+' ============================================================
+' Diagrama de secuencia: Builder fluido con validación (Caso 2)
+' ============================================================
+title Secuencia - Construcción de un ProgramaAcademico (Caso 2)
+skinparam shadowing false
+
+actor "Principal\n(Cliente)" as Cliente
+participant "ProgramaAcademico\n(clase)" as Clase
+participant "Constructor" as Constructor
+participant "ProgramaAcademico\n(objeto)" as Programa
+
+Cliente -> Clase : constructor()
+Clase --> Cliente : Constructor nuevo
+Cliente -> Constructor : nombre(...)
+Cliente -> Constructor : nivel(...)
+Cliente -> Constructor : duracionSemestres(...)
+Cliente -> Constructor : creditos(...)
+Cliente -> Constructor : agregarMateriaClave(...)
+note right of Constructor : cada método devuelve\nel mismo Constructor\n(encadenamiento fluido)
+Cliente -> Constructor : construir()
+activate Constructor
+Constructor -> Constructor : validar()
+alt hay errores
+  Constructor --> Cliente : lanza ProgramaInvalidoException\n(con todos los errores)
+else datos válidos
+  Constructor -> Programa : new ProgramaAcademico(this)
+  Constructor --> Cliente : ProgramaAcademico inmutable
+end
+deactivate Constructor
+@enduml

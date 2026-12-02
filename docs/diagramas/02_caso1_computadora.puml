@@ -1,0 +1,68 @@
+@startuml 02_caso1_computadora
+' ============================================================
+' Caso 1: Builder clásico (GoF) - ensamblaje de computadoras
+' Paquete: cuh.builder.computadora
+' ============================================================
+title Caso 1 - Computadora (Builder GoF con Director)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+class IngenieroEnsamblador <<Director>> {
+  +ensamblarEquipoBasico(constructor : ConstructorComputadora)
+  +ensamblarEquipoCompleto(constructor : ConstructorComputadora)
+}
+
+interface ConstructorComputadora <<Builder>> {
+  +reiniciar()
+  +construirProcesador()
+  +construirMemoria()
+  +construirAlmacenamiento()
+  +construirTarjetaGrafica()
+  +instalarSistemaOperativo()
+  +obtenerResultado() : Computadora
+}
+
+class ConstructorComputadoraGamer <<ConcreteBuilder>> {
+  -computadora : Computadora
+}
+
+class ConstructorComputadoraOficina <<ConcreteBuilder>> {
+  -computadora : Computadora
+}
+
+class Computadora <<Producto>> {
+  -procesador : String
+  -memoriaRamGb : int
+  -almacenamientoGb : int
+  -tarjetaGrafica : String
+  -sistemaOperativo : String
+  ~Computadora()
+  +getProcesador() : String
+  +getMemoriaRamGb() : int
+  +getAlmacenamientoGb() : int
+  +getTarjetaGrafica() : String
+  +getSistemaOperativo() : String
+  ~setProcesador(String)
+  ~setMemoriaRamGb(int)
+  ~setAlmacenamientoGb(int)
+  ~setTarjetaGrafica(String)
+  ~setSistemaOperativo(String)
+}
+
+class Principal <<Cliente>>
+
+Principal --> IngenieroEnsamblador
+Principal --> ConstructorComputadoraGamer
+Principal --> ConstructorComputadoraOficina
+IngenieroEnsamblador o--> ConstructorComputadora
+ConstructorComputadoraGamer ..|> ConstructorComputadora
+ConstructorComputadoraOficina ..|> ConstructorComputadora
+ConstructorComputadoraGamer ..> Computadora : crea
+ConstructorComputadoraOficina ..> Computadora : crea
+
+note bottom of Computadora
+  Constructor y setters con visibilidad
+  de paquete (~): solo los builders
+  pueden modificar el producto.
+end note
+@enduml
